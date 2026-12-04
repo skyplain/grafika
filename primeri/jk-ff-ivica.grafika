@@ -1,0 +1,129 @@
+grafika 1
+// JK flip-flop okidan rastućom ivicom: D flip-flop (grupa) i logika D = J·Q̄ + K̄·Q ispred njega.
+// J = K = 0 pamti, J = 1 postavlja, K = 1 briše, J = K = 1 menja stanje na svaku rastuću ivicu.
+// Ulazi: CLK, K, J. Izlazi: Q i nQ = Q̄.
+grupa ff @400,100 390x190 ul -195,55 -195,-5 iz 195,-35 195,20 {
+  NAND G1 @-135,-70
+  NAND G2 @-45,-40
+  AND A @-45,20
+  NAND G3 @35,25
+  NAND G4 @-135,60
+  NAND G5 @125,-35
+  NAND G6 @125,20
+  cvor t1 @-95,-70
+  cvor t2 @-95,-45
+  cvor t3 @-10,-40
+  cvor t4 @-10,-85
+  cvor t5 @-165,-85
+  cvor t6 @-165,-75
+  cvor t7 @-10,-10
+  cvor t8 @-80,-10
+  cvor t9 @-80,15
+  cvor t10 @-90,-5
+  cvor t11 @-90,-35
+  cvor t12 @-90,25
+  cvor t13 @-100,60
+  cvor t14 @-5,60
+  cvor t15 @-5,30
+  cvor t16 @-100,45
+  cvor t17 @-175,45
+  cvor t18 @-175,-65
+  cvor t19 @75,25
+  cvor t20 @75,85
+  cvor t21 @-165,85
+  cvor t22 @-165,65
+  cvor t23 @160,-35
+  cvor t24 @160,-15
+  cvor t25 @95,-15
+  cvor t26 @95,15
+  cvor t27 @160,20
+  cvor t28 @160,0
+  cvor t29 @100,0
+  cvor t30 @100,-30
+  G1>1 - t1
+  t1 - t2
+  t2 - G2<1
+  G2>1 - t3
+  t3 - G5<1
+  t3 - t4
+  t4 - t5
+  t5 - t6
+  t6 - G1<1
+  t3 - t7
+  t7 - t8
+  t8 - t9
+  t9 - A<1
+  <2 - t10
+  t10 - t11
+  t11 - G2<2
+  t10 - t12
+  t12 - A<2
+  A>1 - G3<1
+  G4>1 - t13
+  t13 - t14
+  t14 - t15
+  t15 - G3<2
+  t13 - t16
+  t16 - t17
+  t17 - t18
+  t18 - G1<2
+  G3>1 - t19
+  t19 - G6<2
+  t19 - t20
+  t20 - t21
+  t21 - t22
+  t22 - G4<2
+  <1 - G4<1
+  G5>1 - t23
+  t23 - >1
+  t23 - t24
+  t24 - t25
+  t25 - t26
+  t26 - G6<1
+  G6>1 - t27
+  t27 - >2
+  t27 - t28
+  t28 - t29
+  t29 - t30
+  t30 - G5<2
+}
+cvor CLK @0,95 "CLK"
+cvor K @0,135 "K"
+cvor J @0,175 "J"
+AND A1 @100,130
+AND A2 @100,180
+INV N @45,135
+OR O @160,155
+cvor t1 @130,130
+cvor t2 @130,150
+cvor t3 @130,180
+cvor t4 @130,160
+cvor Q @620,65 "Q" desno
+cvor nQ @640,120 "~Q" desno
+cvor t5 @620,-15
+cvor t6 @70,-15
+cvor t7 @70,125
+cvor t8 @640,225
+cvor t9 @70,225
+cvor t10 @70,185
+CLK - ff<2
+K - N<1
+N>1 - A1<2
+J - A2<1
+A1>1 - t1
+t1 - t2
+t2 - O<1
+A2>1 - t3
+t3 - t4
+t4 - O<2
+O>1 - ff<1
+ff>1 - Q
+ff>2 - nQ
+Q - t5
+t5 - t6
+t6 - t7
+t7 - A1<1
+nQ - t8
+t8 - t9
+t9 - t10
+t10 - A2<2

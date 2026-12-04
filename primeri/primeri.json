@@ -1,0 +1,164 @@
+{
+  "grupe": [
+    {
+      "naziv": "Leč kola i flip-flopovi",
+      "primeri": [
+        {
+          "fajl": "sr-lec-nili.grafika",
+          "naziv": "SR leč (NILI kola)",
+          "opis": "ulazi R, S (aktivni jedinicom); izlazi Q, Q̄"
+        },
+        {
+          "fajl": "sr-lec-ni.grafika",
+          "naziv": "S̄R̄ leč (NI kola)",
+          "opis": "ulazi S̄, R̄ (aktivni nulom); izlazi Q, Q̄"
+        },
+        {
+          "fajl": "sr-lec-dozvola.grafika",
+          "naziv": "SR leč sa dozvolom",
+          "opis": "ulazi S, E, R; S i R deluju samo dok je E = 1"
+        },
+        {
+          "fajl": "d-lec.grafika",
+          "naziv": "D leč",
+          "opis": "ulazi D, E; dok je E = 1, Q prati D"
+        },
+        {
+          "fajl": "d-ff-ms.grafika",
+          "naziv": "D flip-flop gospodar–sluga",
+          "opis": "dva D leča (grupe); ulazi D, CLK; okida rastuća ivica"
+        },
+        {
+          "fajl": "d-ff-ivica.grafika",
+          "naziv": "D flip-flop okidan ivicom",
+          "opis": "šest NI kola kao u 7474; ulazi D, CLK"
+        },
+        {
+          "fajl": "jk-ff-ms.grafika",
+          "naziv": "JK flip-flop gospodar–sluga",
+          "opis": "dva SR leča sa dozvolom; ulazi J, CLK, K; okida opadajuća ivica"
+        },
+        {
+          "fajl": "jk-ff-ivica.grafika",
+          "naziv": "JK flip-flop okidan ivicom",
+          "opis": "D flip-flop sa D = J·Q̄ + K̄·Q; ulazi CLK, K, J"
+        },
+        {
+          "fajl": "t-ff.grafika",
+          "naziv": "T flip-flop",
+          "opis": "D flip-flop sa D = T ⊕ Q; ulazi CLK, T"
+        }
+      ]
+    },
+    {
+      "naziv": "Asinhroni brojači",
+      "primeri": [
+        {
+          "fajl": "brojac-asinhroni-navise.grafika",
+          "naziv": "Asinhroni brojač naviše",
+          "opis": "4 bita, takt svakog flip-flopa je Q̄ prethodnog; ulazi CLK, nCLR; izlazi Q0…Q3"
+        },
+        {
+          "fajl": "brojac-asinhroni-nanize.grafika",
+          "naziv": "Asinhroni brojač naniže",
+          "opis": "4 bita, takt svakog flip-flopa je Q prethodnog; ulazi CLK, nCLR"
+        },
+        {
+          "fajl": "brojac-asinhroni-dekadni.grafika",
+          "naziv": "Asinhroni dekadni brojač",
+          "opis": "0…9: na 10 (Q1 = Q3 = 1) se odmah briše; ulazi CLK, nCLR"
+        }
+      ]
+    },
+    {
+      "naziv": "Sinhroni brojači",
+      "primeri": [
+        {
+          "fajl": "brojac-sinhroni-navise.grafika",
+          "naziv": "Sinhroni brojač naviše",
+          "opis": "4 bita, zajednički takt, D = Q ⊕ t; ulazi CLK, nCLR, EN"
+        },
+        {
+          "fajl": "brojac-sinhroni-nagore-nadole.grafika",
+          "naziv": "Sinhroni brojač nagore i nadole",
+          "opis": "4 bita; ulazi CLK, nCLR, EN, DOLE (smer)"
+        },
+        {
+          "fajl": "brojac-sinhroni-dekadni.grafika",
+          "naziv": "Sinhroni dekadni brojač",
+          "opis": "0…9: posle 9 sinhrono na 0; ulazi CLK, nCLR, EN"
+        },
+        {
+          "fajl": "brojac-prstenasti.grafika",
+          "naziv": "Prstenasti brojač",
+          "opis": "jedna jedinica kruži (1, 2, 4, 8), sam kreće iz 0000; ulazi CLK, nCLR"
+        },
+        {
+          "fajl": "brojac-dzonsonov.grafika",
+          "naziv": "Džonsonov brojač",
+          "opis": "D0 = Q̄3, osam stanja sa četiri flip-flopa; ulazi CLK, nCLR"
+        }
+      ]
+    },
+    {
+      "naziv": "Integrisana kola",
+      "primeri": [
+        {
+          "fajl": "74ls163.grafika",
+          "naziv": "74LS163",
+          "opis": "sinhroni 4-bitni brojač: sinhrono brisanje i upis, ENP, ENT, RCO"
+        },
+        {
+          "fajl": "74ls163-modul.grafika",
+          "naziv": "Brojač po modulu 16 − N sa 74LS163",
+          "opis": "RCO preko invertora upisuje N sa A…D; ulazi CLK, nCLR, EN, A…D"
+        }
+      ]
+    },
+    {
+      "naziv": "Iz originala (2004)",
+      "primeri": [
+        {
+          "fajl": "mreza2.xml",
+          "naziv": "Mreža 2",
+          "opis": "10 kola: I, ILI, invertor i ekskluzivno ILI"
+        },
+        {
+          "fajl": "mreza3.xml",
+          "naziv": "Mreža 3",
+          "opis": "14 kola"
+        },
+        {
+          "fajl": "mreza4.xml",
+          "naziv": "Mreža 4",
+          "opis": "10 kola"
+        },
+        {
+          "fajl": "mreza5.xml",
+          "naziv": "Mreža 5",
+          "opis": "6 kola"
+        },
+        {
+          "fajl": "mreza6.xml",
+          "naziv": "Mreža 6",
+          "opis": "6 kola"
+        },
+        {
+          "fajl": "mreza7.xml",
+          "naziv": "Mreža 7",
+          "opis": "30 kola u stablu"
+        },
+        {
+          "fajl": "mrezax.xml",
+          "naziv": "Mreža X",
+          "opis": "14 kola i jedna grupa"
+        },
+        {
+          "fajl": "mrezax2.xml",
+          "naziv": "Mreža X2",
+          "opis": "grupa u grupi"
+        }
+      ]
+    }
+  ]
+}

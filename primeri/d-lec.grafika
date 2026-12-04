@@ -1,0 +1,49 @@
+grafika 1
+// D leč (taktovani D leč): dok je E = 1, Q prati D; kad E padne na 0, Q pamti poslednju vrednost.
+// Ulazi: D, E (dozvola, takt). Izlazi: Q i nQ = Q̄.
+cvor D @0,40 "D"
+cvor E @0,80 "E"
+cvor Q @270,50 "Q" desno
+cvor nQ @270,110 "~Q" desno
+cvor t1 @20,40
+INV N @50,120
+cvor t2 @20,120
+NAND G1 @100,45
+NAND G2 @100,115
+cvor t3 @60,80
+cvor t4 @60,50
+cvor t5 @60,110
+NAND L1 @200,50
+NAND L2 @200,110
+cvor t6 @235,50
+cvor t7 @235,75
+cvor t8 @170,75
+cvor t9 @170,105
+cvor t10 @235,110
+cvor t11 @235,85
+cvor t12 @175,85
+cvor t13 @175,55
+D - t1
+t1 - t2
+t2 - N<1
+t1 - G1<1
+N>1 - G2<2
+E - t3
+t3 - t4
+t4 - G1<2
+t3 - t5
+t5 - G2<1
+G1>1 - L1<1
+G2>1 - L2<2
+L1>1 - t6
+t6 - Q
+t6 - t7
+t7 - t8
+t8 - t9
+t9 - L2<1
+L2>1 - t10
+t10 - nQ
+t10 - t11
+t11 - t12
+t12 - t13
+t13 - L1<2

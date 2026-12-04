@@ -1,0 +1,44 @@
+grafika 1
+// SR leč sa dozvolom (taktovani SR leč): dva NI kola propuštaju S i R samo dok je E = 1.
+// Ulazi: S, E (dozvola, takt), R. Izlazi: Q i nQ = Q̄.
+cvor S @40,40 "S"
+cvor E @40,80 "E"
+cvor R @40,120 "R"
+cvor Q @270,50 "Q" desno
+cvor nQ @270,110 "~Q" desno
+NAND G1 @100,45
+NAND G2 @100,115
+cvor t1 @60,80
+cvor t2 @60,50
+cvor t3 @60,110
+NAND L1 @200,50
+NAND L2 @200,110
+cvor t4 @235,50
+cvor t5 @235,75
+cvor t6 @170,75
+cvor t7 @170,105
+cvor t8 @235,110
+cvor t9 @235,85
+cvor t10 @175,85
+cvor t11 @175,55
+S - G1<1
+R - G2<2
+E - t1
+t1 - t2
+t2 - G1<2
+t1 - t3
+t3 - G2<1
+G1>1 - L1<1
+G2>1 - L2<2
+L1>1 - t4
+t4 - Q
+t4 - t5
+t5 - t6
+t6 - t7
+t7 - L2<1
+L2>1 - t8
+t8 - nQ
+t8 - t9
+t9 - t10
+t10 - t11
+t11 - L1<2

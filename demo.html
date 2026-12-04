@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grafika — ugradnja u druge sajtove</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; max-width: 960px; margin: 24px auto; padding: 0 16px; color: #222; }
+    .box { border: 1px solid #bbb; border-radius: 6px; overflow: hidden; height: 340px; margin: 8px 0 24px; }
+    .box > * { width: 100%; height: 100%; border: 0; }
+    code { background: #eee; padding: 1px 4px; border-radius: 3px; }
+    button { font: inherit; }
+  </style>
+  <script type="module" src="./grafika-element.js"></script>
+</head>
+<body>
+  <h1>Grafika: ugradnja</h1>
+
+  <h2>1. Custom element</h2>
+  <p><code>&lt;grafika-editor src="primeri/mreza2.xml"&gt;</code> — izmena: <span id="n1">0</span></p>
+  <div class="box"><grafika-editor id="e1" src="primeri/mreza2.xml"></grafika-editor></div>
+
+  <h2>2. Samo pregled, bez trake</h2>
+  <p><code>&lt;grafika-editor readonly&gt;</code>: miš pomera, točkić zumira.</p>
+  <div class="box"><grafika-editor src="primeri/mrezax.xml" readonly></grafika-editor></div>
+
+  <h2>3. Iframe sa porukama</h2>
+  <p><code>&lt;iframe src="embed.html?src=…"&gt;</code> i <code>postMessage</code>.
+    <button id="xml">Uzmi XML</button> <button id="txt">Uzmi tekst</button> <button id="wire">Alat: žica</button></p>
+  <div class="box"><iframe id="f" src="embed.html?src=primeri/mreza5.xml" title="Grafika"></iframe></div>
+  <pre id="out" style="max-height: 200px; overflow: auto; background: #f6f6f6; padding: 8px"></pre>
+
+  <h2>4. Blok <code>```grafika</code> iz markdown-a</h2>
+  <p>Markdown konverteri (GitHub, marked, pulldown-cmark…) blok pretvore u
+    <code>&lt;pre&gt;&lt;code class="language-grafika"&gt;</code>; kad je na strani <code>grafika-web.js</code>, blok postaje šema.</p>
+  <pre id="md"><code class="language-grafika">// poluzbirač: zbir = a XOR b, prenos = a AND b
+cvor a @60,45
+cvor b @60,55
+XOR zbir @160,50
+AND prenos @160,110
+cvor ka @90,45
+cvor kb @110,55
+cvor ka2 @90,105
+cvor kb2 @110,115
+a - ka
+ka - zbir&lt;1
+ka - ka2
+ka2 - prenos&lt;1
+b - kb
+kb - zbir&lt;2
+kb - kb2
+kb2 - prenos&lt;2
+</code></pre>
+
+  <h2>5. Tekst unutar <code>&lt;grafika-editor&gt;</code></h2>
+  <div class="box" style="height: 220px"><grafika-editor id="e5" toolbar="false">
+    AND a
+    OR b
+    INV c
+    a>1 - c&lt;1
+    c>1 - b&lt;1
+  </grafika-editor></div>
+
+  <script type="module">
+    let changes = 0;
+    document.getElementById("e1").addEventListener("change", () => (document.getElementById("n1").textContent = ++changes));
+    const f = document.getElementById("f");
+    addEventListener("message", (e) => {
+      if (e.source === f.contentWindow && e.data.grafika === "data") document.getElementById("out").textContent = e.data.data;
+    });
+    document.getElementById("xml").onclick = () => f.contentWindow.postMessage({ grafika: "get", format: "xml", id: 1 }, "*");
+    document.getElementById("txt").onclick = () => f.contentWindow.postMessage({ grafika: "get", format: "grafika", id: 2 }, "*");
+    document.getElementById("wire").onclick = () => f.contentWindow.postMessage({ grafika: "tool", name: "wire" }, "*");
+  </script>
+</body>
+</html>

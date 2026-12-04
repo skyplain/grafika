@@ -1,0 +1,637 @@
+grafika 1
+// Sinhroni 4-bitni brojač nagore i nadole: kao sinhroni brojač naviše, ali lanac dozvola gleda Q ⊕ DOLE.
+// DOLE = 0 broji naviše (bit se menja kad su niži bitovi 1), DOLE = 1 naniže (kad su niži bitovi 0).
+// Ulazi: CLK, nCLR (brisanje nulom), EN (dozvola), DOLE (smer). Izlazi: Q0 (najmanje značajan) … Q3.
+// Svaki flip-flop je grupa: D flip-flop okidan rastućom ivicom sa asinhronim brisanjem (nCLR = 0 odmah daje Q = 0).
+grupa ff0 @500,200 540x210 ul -270,85 -270,0 -270,-90 iz 270,-30 270,30 {
+  NAND G1 @-200,-60
+  AND B2 @-120,-65
+  NAND G2 @-40,-35
+  AND A @-40,25
+  NAND G3 @40,30
+  AND Dc @-200,80
+  NAND G4 @-120,65
+  AND B6 @120,35
+  NAND G5 @200,-30
+  NAND G6 @200,30
+  cvor t1 @-80,-65
+  cvor t2 @-80,-40
+  cvor t3 @-5,-35
+  cvor t4 @-5,-80
+  cvor t5 @-235,-80
+  cvor t6 @-235,-65
+  cvor t7 @-5,-5
+  cvor t8 @-75,-5
+  cvor t9 @-75,20
+  cvor t10 @-90,0
+  cvor t11 @-90,-30
+  cvor t12 @-90,30
+  cvor t13 @-85,65
+  cvor t14 @5,65
+  cvor t15 @5,35
+  cvor t16 @-85,40
+  cvor t17 @-230,40
+  cvor t18 @-230,-55
+  cvor t19 @75,30
+  cvor t20 @75,40
+  cvor t21 @75,50
+  cvor t22 @-150,50
+  cvor t23 @-150,60
+  cvor t24 @-160,80
+  cvor t25 @-160,70
+  cvor t26 @-250,-90
+  cvor t27 @-150,-90
+  cvor t28 @-150,-70
+  cvor t29 @90,-90
+  cvor t30 @90,30
+  cvor t31 @-250,75
+  cvor t32 @235,-30
+  cvor t33 @235,-10
+  cvor t34 @170,-10
+  cvor t35 @170,25
+  cvor t36 @235,30
+  cvor t37 @235,5
+  cvor t38 @175,5
+  cvor t39 @175,-25
+  G1>1 - B2<2
+  B2>1 - t1
+  t1 - t2
+  t2 - G2<1
+  G2>1 - t3
+  t3 - G5<1
+  t3 - t4
+  t4 - t5
+  t5 - t6
+  t6 - G1<1
+  t3 - t7
+  t7 - t8
+  t8 - t9
+  t9 - A<1
+  <2 - t10
+  t10 - t11
+  t11 - G2<2
+  t10 - t12
+  t12 - A<2
+  A>1 - G3<1
+  G4>1 - t13
+  t13 - t14
+  t14 - t15
+  t15 - G3<2
+  t13 - t16
+  t16 - t17
+  t17 - t18
+  t18 - G1<2
+  G3>1 - t19
+  t19 - t20
+  t20 - B6<2
+  t20 - t21
+  t21 - t22
+  t22 - t23
+  t23 - G4<1
+  Dc>1 - t24
+  t24 - t25
+  t25 - G4<2
+  <1 - Dc<2
+  <3 - t26
+  t26 - t27
+  t27 - t28
+  t28 - B2<1
+  t27 - t29
+  t29 - t30
+  t30 - B6<1
+  t26 - t31
+  t31 - Dc<1
+  B6>1 - G6<2
+  G5>1 - t32
+  t32 - >1
+  t32 - t33
+  t33 - t34
+  t34 - t35
+  t35 - G6<1
+  G6>1 - t36
+  t36 - >2
+  t36 - t37
+  t37 - t38
+  t38 - t39
+  t39 - G5<2
+}
+grupa ff1 @1400,200 540x210 ul -270,85 -270,0 -270,-90 iz 270,-30 270,30 {
+  NAND G1 @-200,-60
+  AND B2 @-120,-65
+  NAND G2 @-40,-35
+  AND A @-40,25
+  NAND G3 @40,30
+  AND Dc @-200,80
+  NAND G4 @-120,65
+  AND B6 @120,35
+  NAND G5 @200,-30
+  NAND G6 @200,30
+  cvor t1 @-80,-65
+  cvor t2 @-80,-40
+  cvor t3 @-5,-35
+  cvor t4 @-5,-80
+  cvor t5 @-235,-80
+  cvor t6 @-235,-65
+  cvor t7 @-5,-5
+  cvor t8 @-75,-5
+  cvor t9 @-75,20
+  cvor t10 @-90,0
+  cvor t11 @-90,-30
+  cvor t12 @-90,30
+  cvor t13 @-85,65
+  cvor t14 @5,65
+  cvor t15 @5,35
+  cvor t16 @-85,40
+  cvor t17 @-230,40
+  cvor t18 @-230,-55
+  cvor t19 @75,30
+  cvor t20 @75,40
+  cvor t21 @75,50
+  cvor t22 @-150,50
+  cvor t23 @-150,60
+  cvor t24 @-160,80
+  cvor t25 @-160,70
+  cvor t26 @-250,-90
+  cvor t27 @-150,-90
+  cvor t28 @-150,-70
+  cvor t29 @90,-90
+  cvor t30 @90,30
+  cvor t31 @-250,75
+  cvor t32 @235,-30
+  cvor t33 @235,-10
+  cvor t34 @170,-10
+  cvor t35 @170,25
+  cvor t36 @235,30
+  cvor t37 @235,5
+  cvor t38 @175,5
+  cvor t39 @175,-25
+  G1>1 - B2<2
+  B2>1 - t1
+  t1 - t2
+  t2 - G2<1
+  G2>1 - t3
+  t3 - G5<1
+  t3 - t4
+  t4 - t5
+  t5 - t6
+  t6 - G1<1
+  t3 - t7
+  t7 - t8
+  t8 - t9
+  t9 - A<1
+  <2 - t10
+  t10 - t11
+  t11 - G2<2
+  t10 - t12
+  t12 - A<2
+  A>1 - G3<1
+  G4>1 - t13
+  t13 - t14
+  t14 - t15
+  t15 - G3<2
+  t13 - t16
+  t16 - t17
+  t17 - t18
+  t18 - G1<2
+  G3>1 - t19
+  t19 - t20
+  t20 - B6<2
+  t20 - t21
+  t21 - t22
+  t22 - t23
+  t23 - G4<1
+  Dc>1 - t24
+  t24 - t25
+  t25 - G4<2
+  <1 - Dc<2
+  <3 - t26
+  t26 - t27
+  t27 - t28
+  t28 - B2<1
+  t27 - t29
+  t29 - t30
+  t30 - B6<1
+  t26 - t31
+  t31 - Dc<1
+  B6>1 - G6<2
+  G5>1 - t32
+  t32 - >1
+  t32 - t33
+  t33 - t34
+  t34 - t35
+  t35 - G6<1
+  G6>1 - t36
+  t36 - >2
+  t36 - t37
+  t37 - t38
+  t38 - t39
+  t39 - G5<2
+}
+grupa ff2 @2300,200 540x210 ul -270,85 -270,0 -270,-90 iz 270,-30 270,30 {
+  NAND G1 @-200,-60
+  AND B2 @-120,-65
+  NAND G2 @-40,-35
+  AND A @-40,25
+  NAND G3 @40,30
+  AND Dc @-200,80
+  NAND G4 @-120,65
+  AND B6 @120,35
+  NAND G5 @200,-30
+  NAND G6 @200,30
+  cvor t1 @-80,-65
+  cvor t2 @-80,-40
+  cvor t3 @-5,-35
+  cvor t4 @-5,-80
+  cvor t5 @-235,-80
+  cvor t6 @-235,-65
+  cvor t7 @-5,-5
+  cvor t8 @-75,-5
+  cvor t9 @-75,20
+  cvor t10 @-90,0
+  cvor t11 @-90,-30
+  cvor t12 @-90,30
+  cvor t13 @-85,65
+  cvor t14 @5,65
+  cvor t15 @5,35
+  cvor t16 @-85,40
+  cvor t17 @-230,40
+  cvor t18 @-230,-55
+  cvor t19 @75,30
+  cvor t20 @75,40
+  cvor t21 @75,50
+  cvor t22 @-150,50
+  cvor t23 @-150,60
+  cvor t24 @-160,80
+  cvor t25 @-160,70
+  cvor t26 @-250,-90
+  cvor t27 @-150,-90
+  cvor t28 @-150,-70
+  cvor t29 @90,-90
+  cvor t30 @90,30
+  cvor t31 @-250,75
+  cvor t32 @235,-30
+  cvor t33 @235,-10
+  cvor t34 @170,-10
+  cvor t35 @170,25
+  cvor t36 @235,30
+  cvor t37 @235,5
+  cvor t38 @175,5
+  cvor t39 @175,-25
+  G1>1 - B2<2
+  B2>1 - t1
+  t1 - t2
+  t2 - G2<1
+  G2>1 - t3
+  t3 - G5<1
+  t3 - t4
+  t4 - t5
+  t5 - t6
+  t6 - G1<1
+  t3 - t7
+  t7 - t8
+  t8 - t9
+  t9 - A<1
+  <2 - t10
+  t10 - t11
+  t11 - G2<2
+  t10 - t12
+  t12 - A<2
+  A>1 - G3<1
+  G4>1 - t13
+  t13 - t14
+  t14 - t15
+  t15 - G3<2
+  t13 - t16
+  t16 - t17
+  t17 - t18
+  t18 - G1<2
+  G3>1 - t19
+  t19 - t20
+  t20 - B6<2
+  t20 - t21
+  t21 - t22
+  t22 - t23
+  t23 - G4<1
+  Dc>1 - t24
+  t24 - t25
+  t25 - G4<2
+  <1 - Dc<2
+  <3 - t26
+  t26 - t27
+  t27 - t28
+  t28 - B2<1
+  t27 - t29
+  t29 - t30
+  t30 - B6<1
+  t26 - t31
+  t31 - Dc<1
+  B6>1 - G6<2
+  G5>1 - t32
+  t32 - >1
+  t32 - t33
+  t33 - t34
+  t34 - t35
+  t35 - G6<1
+  G6>1 - t36
+  t36 - >2
+  t36 - t37
+  t37 - t38
+  t38 - t39
+  t39 - G5<2
+}
+grupa ff3 @3200,200 540x210 ul -270,85 -270,0 -270,-90 iz 270,-30 270,30 {
+  NAND G1 @-200,-60
+  AND B2 @-120,-65
+  NAND G2 @-40,-35
+  AND A @-40,25
+  NAND G3 @40,30
+  AND Dc @-200,80
+  NAND G4 @-120,65
+  AND B6 @120,35
+  NAND G5 @200,-30
+  NAND G6 @200,30
+  cvor t1 @-80,-65
+  cvor t2 @-80,-40
+  cvor t3 @-5,-35
+  cvor t4 @-5,-80
+  cvor t5 @-235,-80
+  cvor t6 @-235,-65
+  cvor t7 @-5,-5
+  cvor t8 @-75,-5
+  cvor t9 @-75,20
+  cvor t10 @-90,0
+  cvor t11 @-90,-30
+  cvor t12 @-90,30
+  cvor t13 @-85,65
+  cvor t14 @5,65
+  cvor t15 @5,35
+  cvor t16 @-85,40
+  cvor t17 @-230,40
+  cvor t18 @-230,-55
+  cvor t19 @75,30
+  cvor t20 @75,40
+  cvor t21 @75,50
+  cvor t22 @-150,50
+  cvor t23 @-150,60
+  cvor t24 @-160,80
+  cvor t25 @-160,70
+  cvor t26 @-250,-90
+  cvor t27 @-150,-90
+  cvor t28 @-150,-70
+  cvor t29 @90,-90
+  cvor t30 @90,30
+  cvor t31 @-250,75
+  cvor t32 @235,-30
+  cvor t33 @235,-10
+  cvor t34 @170,-10
+  cvor t35 @170,25
+  cvor t36 @235,30
+  cvor t37 @235,5
+  cvor t38 @175,5
+  cvor t39 @175,-25
+  G1>1 - B2<2
+  B2>1 - t1
+  t1 - t2
+  t2 - G2<1
+  G2>1 - t3
+  t3 - G5<1
+  t3 - t4
+  t4 - t5
+  t5 - t6
+  t6 - G1<1
+  t3 - t7
+  t7 - t8
+  t8 - t9
+  t9 - A<1
+  <2 - t10
+  t10 - t11
+  t11 - G2<2
+  t10 - t12
+  t12 - A<2
+  A>1 - G3<1
+  G4>1 - t13
+  t13 - t14
+  t14 - t15
+  t15 - G3<2
+  t13 - t16
+  t16 - t17
+  t17 - t18
+  t18 - G1<2
+  G3>1 - t19
+  t19 - t20
+  t20 - B6<2
+  t20 - t21
+  t21 - t22
+  t22 - t23
+  t23 - G4<1
+  Dc>1 - t24
+  t24 - t25
+  t25 - G4<2
+  <1 - Dc<2
+  <3 - t26
+  t26 - t27
+  t27 - t28
+  t28 - B2<1
+  t27 - t29
+  t29 - t30
+  t30 - B6<1
+  t26 - t31
+  t31 - Dc<1
+  B6>1 - G6<2
+  G5>1 - t32
+  t32 - >1
+  t32 - t33
+  t33 - t34
+  t34 - t35
+  t35 - G6<1
+  G6>1 - t36
+  t36 - >2
+  t36 - t37
+  t37 - t38
+  t38 - t39
+  t39 - G5<2
+}
+cvor CLK @60,40 "CLK"
+cvor nCLR @60,60 "~CLR"
+cvor t1 @190,40
+cvor t2 @190,200
+cvor t3 @210,60
+cvor t4 @210,110
+cvor t5 @1090,40
+cvor t6 @1090,200
+cvor t7 @1110,60
+cvor t8 @1110,110
+cvor t9 @1990,40
+cvor t10 @1990,200
+cvor t11 @2010,60
+cvor t12 @2010,110
+cvor t13 @2890,40
+cvor t14 @2890,200
+cvor t15 @2910,60
+cvor t16 @2910,110
+cvor EN @60,405 "EN"
+XOR X0 @170,285
+cvor Q0 @800,170 "Q0" desno
+cvor t17 @800,330
+cvor t18 @130,330
+cvor t19 @130,290
+cvor t20 @120,405
+cvor t21 @120,250
+cvor t22 @140,250
+cvor t23 @140,280
+XOR U0 @850,360
+cvor t24 @800,355
+AND T1 @940,400
+cvor t25 @890,360
+cvor t26 @890,395
+cvor t27 @980,400
+cvor t28 @980,405
+XOR X1 @1070,285
+cvor Q1 @1700,170 "Q1" desno
+cvor t29 @1700,330
+cvor t30 @1030,330
+cvor t31 @1030,290
+cvor t32 @1020,405
+cvor t33 @1020,250
+cvor t34 @1040,250
+cvor t35 @1040,280
+XOR U1 @1750,360
+cvor t36 @1700,355
+AND T2 @1840,400
+cvor t37 @1790,360
+cvor t38 @1790,395
+cvor t39 @1880,400
+cvor t40 @1880,405
+XOR X2 @1970,285
+cvor Q2 @2600,170 "Q2" desno
+cvor t41 @2600,330
+cvor t42 @1930,330
+cvor t43 @1930,290
+cvor t44 @1920,405
+cvor t45 @1920,250
+cvor t46 @1940,250
+cvor t47 @1940,280
+XOR U2 @2650,360
+cvor t48 @2600,355
+AND T3 @2740,400
+cvor t49 @2690,360
+cvor t50 @2690,395
+cvor t51 @2780,400
+cvor t52 @2780,405
+XOR X3 @2870,285
+cvor Q3 @3500,170 "Q3" desno
+cvor t53 @3500,330
+cvor t54 @2830,330
+cvor t55 @2830,290
+cvor t56 @2820,405
+cvor t57 @2820,250
+cvor t58 @2840,250
+cvor t59 @2840,280
+cvor DOLE @60,440 "DOLE"
+cvor t60 @820,440
+cvor t61 @820,365
+cvor t62 @1720,440
+cvor t63 @1720,365
+cvor t64 @2620,440
+cvor t65 @2620,365
+CLK - t1
+t1 - t2
+t2 - ff0<2
+nCLR - t3
+t3 - t4
+t4 - ff0<3
+t1 - t5
+t5 - t6
+t6 - ff1<2
+t3 - t7
+t7 - t8
+t8 - ff1<3
+t5 - t9
+t9 - t10
+t10 - ff2<2
+t7 - t11
+t11 - t12
+t12 - ff2<3
+t9 - t13
+t13 - t14
+t14 - ff3<2
+t11 - t15
+t15 - t16
+t16 - ff3<3
+X0>1 - ff0<1
+ff0>1 - Q0
+Q0 - t17
+t17 - t18
+t18 - t19
+t19 - X0<2
+EN - t20
+t20 - t21
+t21 - t22
+t22 - t23
+t23 - X0<1
+t17 - t24
+t24 - U0<1
+U0>1 - t25
+t25 - t26
+t26 - T1<1
+t20 - T1<2
+T1>1 - t27
+t27 - t28
+X1>1 - ff1<1
+ff1>1 - Q1
+Q1 - t29
+t29 - t30
+t30 - t31
+t31 - X1<2
+t28 - t32
+t32 - t33
+t33 - t34
+t34 - t35
+t35 - X1<1
+t29 - t36
+t36 - U1<1
+U1>1 - t37
+t37 - t38
+t38 - T2<1
+t32 - T2<2
+T2>1 - t39
+t39 - t40
+X2>1 - ff2<1
+ff2>1 - Q2
+Q2 - t41
+t41 - t42
+t42 - t43
+t43 - X2<2
+t40 - t44
+t44 - t45
+t45 - t46
+t46 - t47
+t47 - X2<1
+t41 - t48
+t48 - U2<1
+U2>1 - t49
+t49 - t50
+t50 - T3<1
+t44 - T3<2
+T3>1 - t51
+t51 - t52
+X3>1 - ff3<1
+ff3>1 - Q3
+Q3 - t53
+t53 - t54
+t54 - t55
+t55 - X3<2
+t52 - t56
+t56 - t57
+t57 - t58
+t58 - t59
+t59 - X3<1
+DOLE - t60
+t60 - t61
+t61 - U0<2
+t60 - t62
+t62 - t63
+t63 - U1<2
+t62 - t64
+t64 - t65
+t65 - U2<2

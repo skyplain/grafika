@@ -1,0 +1,32 @@
+grafika 1
+// S̄R̄ leč sa dva NI kola (NAND).
+// Ulazi: nS = S̄ (gore) i nR = R̄ (dole), aktivni nulom. Izlazi: Q (gore) i nQ = Q̄ (dole).
+// S̄ = 0 postavlja Q = 1, R̄ = 0 briše Q = 0; kad su oba 1, leč pamti. S̄ = R̄ = 0 nije dozvoljeno.
+cvor nS @40,45 "~S"
+cvor nR @40,115 "~R"
+cvor Q @170,50 "Q" desno
+cvor nQ @170,110 "~Q" desno
+NAND L1 @100,50
+NAND L2 @100,110
+cvor t1 @135,50
+cvor t2 @135,75
+cvor t3 @70,75
+cvor t4 @70,105
+cvor t5 @135,110
+cvor t6 @135,85
+cvor t7 @75,85
+cvor t8 @75,55
+nS - L1<1
+nR - L2<2
+L1>1 - t1
+t1 - Q
+t1 - t2
+t2 - t3
+t3 - t4
+t4 - L2<1
+L2>1 - t5
+t5 - nQ
+t5 - t6
+t6 - t7
+t7 - t8
+t8 - L1<2

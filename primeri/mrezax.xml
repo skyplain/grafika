@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<mreza ver="1.0">
+<AND id="0" x="120.0" y="305.0" u="0.0"/>
+<NAND id="1" x="120.0" y="350.0" u="0.0"/>
+<NOR id="2" x="200.0" y="325.0" u="0.0"/>
+<AND id="3" x="85.0" y="155.0" u="0.0"/>
+<AND id="4" x="85.0" y="205.0" u="0.0"/>
+<AND id="5" x="85.0" y="255.0" u="0.0"/>
+<INV id="6" x="120.0" y="100.0" u="1.5707963267948966"/>
+<AND id="7" x="180.0" y="150.0" u="0.0"/>
+<AND id="8" x="180.0" y="200.0" u="0.0"/>
+<AND id="9" x="180.0" y="250.0" u="0.0"/>
+<c id="10" x="120.0" y="245.0"/>
+<c id="11" x="120.0" y="145.0"/>
+<c id="12" x="120.0" y="195.0"/>
+<c id="13" x="220.0" y="150.0"/>
+<c id="14" x="220.0" y="200.0"/>
+<c id="15" x="220.0" y="250.0"/>
+<c id="16" x="380.0" y="50.0"/>
+<c id="17" x="120.0" y="50.0"/>
+<c id="18" x="160.0" y="305.0"/>
+<c id="19" x="160.0" y="320.0"/>
+<c id="20" x="160.0" y="330.0"/>
+<c id="21" x="160.0" y="350.0"/>
+<c id="22" x="285.0" y="325.0"/>
+<c id="23" x="285.0" y="275.0"/>
+<c id="24" x="80.0" y="275.0"/>
+<c id="25" x="80.0" y="300.0"/>
+<c id="26" x="385.0" y="325.0"/>
+<AND id="27" x="380.0" y="130.0" u="-1.5707963267948966"/>
+<grupa id="28" x="297.5" y="200.0" u="0.0" w="165.0" h="80.0">
+<OR id="0" x="-37.5" y="-30.0" u="0.0"/>
+<OR id="1" x="-37.5" y="30.0" u="0.0"/>
+<XOR id="2" x="37.5" y="-5.0" u="0.0"/>
+<c id="3" x="-2.5" y="30.0"/>
+<c id="4" x="-2.5" y="0.0"/>
+<c id="5" x="-2.5" y="-10.0"/>
+<c id="6" x="-2.5" y="-30.0"/>
+<l t1id="-1" br1="1" tip1="ulaz" t2id="0" br2="1" tip2="ulaz"/>
+<l t1id="0" br1="2" tip1="ulaz" t2id="-1" br2="2" tip2="ulaz"/>
+<l t1id="-1" br1="3" tip1="ulaz" t2id="1" br2="1" tip2="ulaz"/>
+<l t1id="-1" br1="4" tip1="ulaz" t2id="1" br2="2" tip2="ulaz"/>
+<l t1id="1" br1="1" tip1="izlaz" t2id="3"/>
+<l t1id="3" t2id="4"/>
+<l t1id="4" t2id="2" br2="2" tip2="ulaz"/>
+<l t1id="2" br1="1" tip1="ulaz" t2id="5"/>
+<l t1id="5" t2id="6"/>
+<l t1id="6" t2id="0" br2="1" tip2="izlaz"/>
+<l t1id="-1" br1="5" tip1="ulaz" t2id="2" br2="1" tip2="izlaz"/>
+</grupa>
+<l t1id="3" br1="1" tip1="izlaz" t2id="7" br2="2" tip2="ulaz"/>
+<l t1id="4" br1="1" tip1="izlaz" t2id="8" br2="2" tip2="ulaz"/>
+<l t1id="5" br1="1" tip1="izlaz" t2id="9" br2="2" tip2="ulaz"/>
+<l t1id="6" br1="1" tip1="izlaz" t2id="11"/>
+<l t1id="10" t2id="9" br2="1" tip2="ulaz"/>
+<l t1id="11" t2id="12"/>
+<l t1id="7" br1="1" tip1="ulaz" t2id="11"/>
+<l t1id="12" t2id="10"/>
+<l t1id="8" br1="1" tip1="ulaz" t2id="12"/>
+<l t1id="7" br1="1" tip1="izlaz" t2id="13"/>
+<l t1id="13" t2id="28" br2="1" tip2="ulaz"/>
+<l t1id="28" br1="2" tip1="ulaz" t2id="14"/>
+<l t1id="14" t2id="28" br2="3" tip2="ulaz"/>
+<l t1id="14" t2id="8" br2="1" tip2="izlaz"/>
+<l t1id="9" br1="1" tip1="izlaz" t2id="15"/>
+<l t1id="15" t2id="28" br2="4" tip2="ulaz"/>
+<l t1id="17" t2id="6" br2="1" tip2="ulaz"/>
+<l t1id="0" br1="1" tip1="izlaz" t2id="18"/>
+<l t1id="18" t2id="19"/>
+<l t1id="19" t2id="2" br2="1" tip2="ulaz"/>
+<l t1id="2" br1="2" tip1="ulaz" t2id="20"/>
+<l t1id="20" t2id="21"/>
+<l t1id="21" t2id="1" br2="1" tip2="izlaz"/>
+<l t1id="2" br1="1" tip1="izlaz" t2id="22"/>
+<l t1id="22" t2id="23"/>
+<l t1id="23" t2id="24"/>
+<l t1id="24" t2id="25"/>
+<l t1id="25" t2id="0" br2="1" tip2="ulaz"/>
+<l t1id="22" t2id="26"/>
+<l t1id="27" br1="1" tip1="izlaz" t2id="16"/>
+<l t1id="26" t2id="27" br2="2" tip2="ulaz"/>
+<l t1id="27" br1="1" tip1="ulaz" t2id="28" br2="5" tip2="ulaz"/>
+<l t1id="17" t2id="16"/>
+</mreza>

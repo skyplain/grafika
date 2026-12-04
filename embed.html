@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grafika (ugradnja)</title>
+  <style>html, body { margin: 0; height: 100%; overflow: hidden; } canvas { display: block; width: 100vw; height: 100vh; }</style>
+</head>
+<body>
+  <canvas id="g"></canvas>
+  <script type="module">
+    // Grafika u iframe-u. Parametri: ?src=<url>&toolbar=0&readonly=1
+    // Od roditelja (postMessage): {grafika: "load", data: "<xml, json ili tekst>"}, {grafika: "get", format: "xml"|"json"|"grafika", id},
+    //   {grafika: "tool", name}, {grafika: "fit"}, {grafika: "readonly", on}, {grafika: "toolbar", on}
+    // Roditelju: {grafika: "ready"}, {grafika: "change"}, {grafika: "data", id, format, data}, {grafika: "error", message}
+    import init, { Grafika } from "./grafika-web.js";
+    await init();
+    const q = new URLSearchParams(location.search);
+    const g = new Grafika(document.getElementById("g"), { toolbar: q.get("toolbar") !== "0", readonly: q.get("readonly") === "1" });
+    const post = (msg) => { if (parent !== window) parent.postMessage(msg, "*"); };
+    g.onChange(() => post({ grafika: "change" }));
+    if (q.get("src")) await g.loadUrl(q.get("src")).catch((e) => post({ grafika: "error", message: String(e) }));
+    addEventListener("message", (e) => {
+      const m = e.data || {};
+      try {
+        switch (m.grafika) {
+          case "load": g.load(m.data); break;
+          case "get": e.source.postMessage({ grafika: "data", id: m.id, format: m.format || "xml", data: g.toFormat(m.format || "xml") }, "*"); break;
+          case "tool": g.setTool(m.name); break;
+          case "fit": g.fit(); break;
+          case "readonly": g.setReadonly(!!m.on); break;
+          case "toolbar": g.setToolbar(!!m.on); break;
+        }
+      } catch (err) { post({ grafika: "error", message: String(err) }); }
+    });
+    post({ grafika: "ready" });
+  </script>
+</body>
+</html>

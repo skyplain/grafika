@@ -1,0 +1,32 @@
+grafika 1
+// SR leč sa dva NILI kola (NOR).
+// Ulazi: R (gore) i S (dole), aktivni jedinicom. Izlazi: Q (gore) i nQ = Q̄ (dole).
+// S = 1 postavlja Q = 1, R = 1 briše Q = 0; kad su oba 0, leč pamti. S = R = 1 nije dozvoljeno.
+cvor R @40,45 "R"
+cvor S @40,115 "S"
+cvor Q @170,50 "Q" desno
+cvor nQ @170,110 "~Q" desno
+NOR L1 @100,50
+NOR L2 @100,110
+cvor t1 @135,50
+cvor t2 @135,75
+cvor t3 @70,75
+cvor t4 @70,105
+cvor t5 @135,110
+cvor t6 @135,85
+cvor t7 @75,85
+cvor t8 @75,55
+R - L1<1
+S - L2<2
+L1>1 - t1
+t1 - Q
+t1 - t2
+t2 - t3
+t3 - t4
+t4 - L2<1
+L2>1 - t5
+t5 - nQ
+t5 - t6
+t6 - t7
+t7 - t8
+t8 - L1<2

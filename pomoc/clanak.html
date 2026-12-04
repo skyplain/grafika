@@ -1,0 +1,348 @@
+<style>.grafika-pomoc{font:18px/1.45 'Latin Modern Roman','CMU Serif','Computer Modern Serif',Georgia,'Times New Roman',serif;color:#1a1a1a;background:#fff;counter-reset:pogl;font-kerning:normal;font-variant-ligatures:common-ligatures}.grafika-pomoc p,.grafika-pomoc li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}.grafika-pomoc section{counter-increment:pogl;counter-reset:odeljak}.grafika-pomoc h1,.grafika-pomoc h2{font-weight:700;line-height:1.2;color:#000}.grafika-pomoc h1{font-size:1.55em;margin:1.8em 0 .7em}.grafika-pomoc h1::before{content:counter(pogl);display:inline-block;min-width:1.4em}.grafika-pomoc section:first-of-type h1{margin-top:.4em}.grafika-pomoc h2{font-size:1.2em;margin:1.4em 0 .4em;counter-increment:odeljak}.grafika-pomoc h2::before{content:counter(pogl) '.' counter(odeljak);display:inline-block;min-width:2.2em}.grafika-pomoc nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 10px;padding-bottom:10px;border-bottom:.8px solid #000}.grafika-pomoc nav a{color:#1a1a1a;text-decoration:none;font-variant:small-caps;letter-spacing:.03em}.grafika-pomoc nav a:hover{text-decoration:underline}.grafika-pomoc table{border-collapse:collapse;margin:.9em 0;border-top:1.2px solid #000;border-bottom:1.2px solid #000}.grafika-pomoc thead th{border-bottom:.6px solid #000}.grafika-pomoc th,.grafika-pomoc td{padding:3px 12px 3px 0;text-align:left;vertical-align:middle;border:0;background:none}.grafika-pomoc th{font-weight:700}.grafika-pomoc code,.grafika-pomoc pre{font-family:'Latin Modern Mono','CMU Typewriter Text',Consolas,monospace;font-size:.95em}.grafika-pomoc pre{background:#f7f7f4;padding:8px 12px;border-left:2px solid #bbb;overflow:auto;line-height:1.3}.grafika-pomoc strong{color:#000}.grafika-pomoc li{margin:.15em 0}.grafika-pomoc img,.grafika-pomoc canvas[data-slika]{max-width:100%;height:auto;vertical-align:middle}.grafika-pomoc p>img,.grafika-pomoc p>canvas[data-slika]{display:block;margin:.6em 0;border:1px solid #d6d6d6;border-radius:4px}.grafika-pomoc td img,.grafika-pomoc td canvas[data-slika]{border:1px solid #d6d6d6;border-radius:3px}</style><div class="grafika-pomoc" lang="sr"><nav aria-label="Sadržaj pomoći"><a href="#gh-uvod" data-goto="gh-uvod">Uvod</a><a href="#gh-alati" data-goto="gh-alati">Alati</a><a href="#gh-crtanje" data-goto="gh-crtanje">Crtanje šeme</a><a href="#gh-grupe" data-goto="gh-grupe">Grupe</a><a href="#gh-fajlovi" data-goto="gh-fajlovi">Fajlovi</a><a href="#gh-precice" data-goto="gh-precice">Prečice</a></nav><section id="gh-uvod"><h1>Uvod</h1>
+<p><strong>Grafika</strong> je editor logičkih šema: na radnu površinu se postavljaju logička kola (I, ILI, NI, NILI, ekskluzivno ILI i NILI,
+invertor, bafer) i povezuju žicama. Šema se snima u fajl i ponovo učitava, a delovi šeme se mogu grupisati u jedan
+element.</p>
+<p>Ista aplikacija radi u browseru i na računaru (Windows, macOS, Linux), a može biti i deo neke druge stranice.</p>
+<h2>Prvi koraci</h2>
+<ol>
+<li>U traci gore izaberite kolo, na primer <strong>I kolo</strong> (taster <strong>1</strong>). Kolo prati miš; klik ga postavlja na površinu.</li>
+<li>Postavite još jedno kolo, na primer <strong>invertor</strong> (taster <strong>5</strong>).</li>
+<li>Izaberite <strong>žicu</strong> (taster <strong>W</strong>), kliknite na izlaz prvog kola, pa na ulaz drugog. Žica je nacrtana.</li>
+<li>Klik na prazno mesto dok crtate žicu pravi prelomnu tačku (čvor), pa žica može da ide pod pravim uglom.</li>
+<li>Snimite šemu dugmetom <strong>Snimi</strong> (<strong>Ctrl+S</strong>).</li>
+</ol>
+<p>Pogrešan korak se poništava sa <strong>Ctrl+Z</strong>, a vraća sa <strong>Ctrl+Y</strong>.</p>
+<h2>Izgled ekrana</h2>
+<p><img src="slike/ekran.png" alt="Prozor aplikacije: traka sa alatima gore, šema logičkih kola na žutoj površini" /></p>
+<ul>
+<li><strong>Traka sa alatima</strong> je na vrhu. Kad miš stoji iznad dugmeta, vidi se šta ono radi (u browseru kao oblačić, na računaru
+u naslovu prozora).</li>
+<li><strong>Radna površina</strong> je žuta. Pogled se pomera srednjim tasterom miša ili alatom <strong>ruka</strong>, a točkić zumira oko miša (na dodirnom ekranu: dva prsta).</li>
+<li>Ova pomoć se otvara dugmetom <strong>?</strong> na kraju trake ili tasterom <strong>F1</strong>.</li>
+</ul>
+</section><section id="gh-alati"><h1>Alati</h1>
+<p>Alat se bira u traci ili tasterom. Izabrani alat je u traci uokviren.</p>
+<p><img src="slike/traka.png" alt="Traka sa alatima" /></p>
+<table><thead><tr><th>Dugme</th><th>Alat</th><th>Taster</th><th>Čemu služi</th></tr></thead><tbody>
+<tr><td><img src="slike/dugme-strelica.png" alt="strelica" /></td><td><strong>Izbor</strong></td><td>V</td><td>bira, pomera i rotira elemente</td></tr>
+<tr><td><img src="slike/dugme-ruka.png" alt="ruka" /></td><td><strong>Ruka</strong></td><td>H</td><td>pomera pogled; točkić zumira</td></tr>
+<tr><td><img src="slike/dugme-zica.png" alt="žica" /></td><td><strong>Žica</strong></td><td>W</td><td>povezuje pinove i čvorove</td></tr>
+<tr><td><img src="slike/element-and.png" alt="I kolo" /></td><td><strong>Kolo</strong></td><td>1–8</td><td>postavlja novo kolo (simboli su ispod, u odeljku <em>Kolo</em>)</td></tr>
+</tbody></table>
+<p>Ostala dugmad u traci:</p>
+<table><thead><tr><th>Dugme</th><th>Radnja</th><th>Taster</th></tr></thead><tbody>
+<tr><td><img src="slike/dugme-grupisi.png" alt="grupiši" /></td><td>grupiši izabrano</td><td>Ctrl+G</td></tr>
+<tr><td><img src="slike/dugme-razbij.png" alt="razbij grupu" /></td><td>razbij grupu</td><td>Ctrl+Shift+G</td></tr>
+<tr><td><img src="slike/dugme-natpis.png" alt="natpis" /></td><td>natpis izabranog čvora (vidi <em>Crtanje šeme</em>)</td><td>Enter</td></tr>
+<tr><td><img src="slike/dugme-ponisti.png" alt="poništi" /></td><td>poništi</td><td>Ctrl+Z</td></tr>
+<tr><td><img src="slike/dugme-ponovi.png" alt="ponovi" /></td><td>ponovi</td><td>Ctrl+Y</td></tr>
+<tr><td><img src="slike/dugme-istorija.png" alt="istorija" /></td><td>istorija izmena (vidi <em>Crtanje šeme</em>)</td><td>I</td></tr>
+<tr><td><img src="slike/dugme-ceo-crtez.png" alt="ceo crtež" /></td><td>ceo crtež u prozor</td><td>F</td></tr>
+<tr><td><img src="slike/dugme-privlacenje.png" alt="privlačenje" /></td><td>privlačenje pri pomeranju, uključeno ili isključeno (vidi <em>Crtanje šeme</em>)</td><td>S</td></tr>
+<tr><td><img src="slike/dugme-mreza.png" alt="mreža" /></td><td>milimetarska mreža na platnu, uključena ili isključena (vidi <em>Crtanje šeme</em>)</td><td>M</td></tr>
+<tr><td><img src="slike/dugme-primeri.png" alt="primeri" /></td><td>primeri: gotove šeme (vidi <em>Fajlovi</em>)</td><td>P</td></tr>
+<tr><td><img src="slike/dugme-ucitaj.png" alt="učitaj" /></td><td>učitaj</td><td>Ctrl+O</td></tr>
+<tr><td><img src="slike/dugme-snimi.png" alt="snimi" /></td><td>snimi</td><td>Ctrl+S</td></tr>
+<tr><td><img src="slike/dugme-pomoc.png" alt="pomoć" /></td><td>ova pomoć</td><td>F1</td></tr>
+</tbody></table>
+<p>Dugme koje trenutno nema šta da uradi (na primer „ponovi“ pre prve poništene izmene) je bledo.</p>
+<h2>Izbor (strelica)</h2>
+<ul>
+<li>
+<p><strong>Klik</strong> na element ga bira (izabrano kolo je sivo, izabrana žica crvena, izabran čvor zelen).</p>
+</li>
+<li>
+<p><strong>Ctrl+klik</strong> dodaje element u izbor ili ga uklanja iz njega.</p>
+</li>
+<li>
+<p><strong>Prevlačenje po praznom</strong> crta okvir: bira se sve što okvir dodiruje.</p>
+<p><img src="slike/izbor.png" alt="Okvir izbora preko dva kola: izabrana kola su siva, a njihove izabrane žice crvene" /></p>
+</li>
+<li>
+<p><strong>Prevlačenje elementa</strong> pomera ceo izbor; žice prate pinove.</p>
+</li>
+<li>
+<p><strong>Klik na prazno</strong> poništava izbor.</p>
+</li>
+</ul>
+<h2>Ruka</h2>
+<p>Prevlačenjem se pomera pogled. Isto radi <strong>srednji taster miša</strong> u svakom alatu. Desni klik vraća strelicu.</p>
+<h2>Žica</h2>
+<p>Detaljno u poglavlju <em>Crtanje šeme</em>. Ukratko: klik na pin ili čvor počinje žicu, sledeći klik na pin ili čvor je
+završava, klik na prazno pravi čvor i nastavlja, klik na postojeću žicu je deli. <strong>Desni klik</strong> ili <strong>Esc</strong> prekida.</p>
+<h2>Kolo</h2>
+<p>Kolo prati miš i klikom se postavlja. Privlači se kao pri prevlačenju: na istu liniju kao druga kola (ivica ili
+sredina), inače na najbližu tačku mreže (korak 5); vidi <em>Privlačenje</em>. Posle postavljanja alat se vraća na strelicu.
+Desni klik odustaje.</p>
+<table><thead><tr><th>Simbol</th><th>Taster</th><th>Kolo</th></tr></thead><tbody>
+<tr><td><img src="slike/element-and.png" alt="AND" /></td><td>1</td><td>I kolo (AND)</td></tr>
+<tr><td><img src="slike/element-or.png" alt="OR" /></td><td>2</td><td>ILI kolo (OR)</td></tr>
+<tr><td><img src="slike/element-nand.png" alt="NAND" /></td><td>3</td><td>NI kolo (NAND)</td></tr>
+<tr><td><img src="slike/element-nor.png" alt="NOR" /></td><td>4</td><td>NILI kolo (NOR)</td></tr>
+<tr><td><img src="slike/element-inv.png" alt="INV" /></td><td>5</td><td>Invertor (NOT)</td></tr>
+<tr><td><img src="slike/element-buf.png" alt="BUF" /></td><td>6</td><td>Bafer</td></tr>
+<tr><td><img src="slike/element-xor.png" alt="XOR" /></td><td>7</td><td>Ekskluzivno ILI (XOR)</td></tr>
+<tr><td><img src="slike/element-xnor.png" alt="XNOR" /></td><td>8</td><td>Ekskluzivno NILI (XNOR)</td></tr>
+</tbody></table>
+</section><section id="gh-crtanje"><h1>Crtanje šeme</h1>
+<h2>Pinovi, čvorovi i žice</h2>
+<ul>
+<li><strong>Pin</strong> je kraj ulaza ili izlaza kola (kratka linija na levoj ili desnoj strani simbola). Dvoulazna kola imaju dva
+ulaza i jedan izlaz, invertor i bafer po jedan.</li>
+<li><strong>Čvor</strong> je tačka u kojoj se žica lomi ili grana. Čvor u kom se sastaje više od dve žice nacrtan je kao tačka.</li>
+<li><strong>Žica</strong> uvek spaja dve tačke: pin ili čvor.</li>
+</ul>
+<h2>Povezivanje</h2>
+<p>U alatu <strong>žica</strong> (W):</p>
+<ol>
+<li>Kliknite na pin ili čvor: odatle počinje žica (vidi se tanka linija do miša).</li>
+<li>Kliknite na drugi pin ili čvor: žica je gotova.</li>
+<li>Ako umesto toga kliknete na prazno mesto, tu nastaje novi čvor i žica nastavlja od njega. Tako se crtaju žice sa
+prelomima.</li>
+<li>Klik na postojeću žicu je deli novim čvorom (grananje). Ako je žica u toku, nova žica se završava u tom čvoru.</li>
+</ol>
+<p>Kraj žice u toku se privlači (vidi <em>Privlačenje</em>): iznad pina ili čvora linija ide tačno do njega, novi čvor staje na
+istu visinu ili u istu kolonu kao tačka od koje žica kreće (pa je žica prava), a tačka grananja klizi po žici do takvog
+mesta.</p>
+<p><img src="slike/zica.png" alt="Žica u nastajanju: od izlaza I kola preko čvora ka ulazu invertora; crveni kružić je tačka od koje žica kreće" /></p>
+<p>Kursor pokazuje šta će klik uraditi: iznad pina ili čvora je krstić za ćeliju, iznad žice koja će se podeliti
+kursor za kopiranje, inače nišan.</p>
+<h2>Natpisi</h2>
+<p>Čvor može imati natpis, obično ime ulaza ili izlaza šeme (<code>CLK</code>, <code>D</code>, Q̄). Natpis se upisuje:</p>
+<ul>
+<li><strong>dvoklikom</strong> na čvor (ili na njegov natpis), ili</li>
+<li>izborom čvora pa tasterom <strong>Enter</strong> ili dugmetom <img src="slike/dugme-natpis.png" alt="natpis" /> u traci.</li>
+</ul>
+<p>Oko natpisa je tada isprekidan okvir sa kursorom iza poslednjeg slova, i natpis se menja dok se kuca:</p>
+<p><img src="slike/natpis.png" alt="Upis natpisa izlaza Q̄: okvir i kursor iza natpisa" /></p>
+<ul>
+<li><strong>Backspace</strong> briše poslednji znak, <strong>Delete</strong> ceo natpis.</li>
+<li><strong>Strelice</strong> biraju stranu: levo, desno, iznad ili ispod čvora. Novi natpis je na strani suprotnoj od žica (ulaz
+sa žicom nadesno dobija natpis levo).</li>
+<li><strong>~</strong> stavlja crtu iznad ostatka reči: <code>~Q</code> je Q̄, <code>~CLR</code> je C̄L̄R̄ (signal aktivan nulom).</li>
+<li>Natpis je u fontu Latin Modern Roman (isti kao ova pomoć), sa malim i velikim slovima, našim slovima i znacima.
+U browseru se font učita kad šema dobije prvi natpis; dok ne stigne, natpis je nacrtan jednostavnim slovima od
+linija.</li>
+<li><strong>Enter</strong> ili klik bilo gde pamti natpis (jedan korak, poništava se sa <strong>Ctrl+Z</strong>), a <strong>Esc</strong> vraća stari. Prazan
+natpis se briše.</li>
+</ul>
+<p><strong>Prevlačenje natpisa</strong> ga prebacuje na drugu stranu čvora: natpis skače levo, desno, iznad ili ispod, na stranu
+najbližu mišu (jedan korak istorije). Rastojanje od čvora je uvek isto. Klik na natpis bira čvor. Natpis se pomera i
+briše zajedno sa čvorom; čvor se pomera prevlačenjem same tačke. Kad je šema toliko umanjena da bi natpis bio niži
+od 5 piksela, ne crta se. Na telefonu i tabletu se natpis za sada ne može upisati (nema tastature).</p>
+<h2>Pomeranje i rotacija</h2>
+<ul>
+<li>Izabrani elementi se pomeraju prevlačenjem (alat <strong>strelica</strong>).</li>
+<li><strong>R</strong> rotira izabrana kola za četvrt kruga, <strong>Shift+R</strong> unazad.</li>
+<li><strong>Shift+klik</strong> na kolo ga rotira za osminu polukruga (desni taster unazad), a <strong>Shift+točkić</strong> u finijim koracima.</li>
+<li><strong>Razmak</strong> poravnava sva kola i čvorove na mrežu (korak 5), pa žice postanu prave.</li>
+</ul>
+<h2>Privlačenje</h2>
+<p>Dok se element, čvor ili izbor prevlači, a i dok se umeće novo kolo ili crta žica, privlači se na mesta gde se lepo
+uklapa, a kratka isprekidana linija (vodilja) pokazuje na šta. Kad se miš pusti (ili klikne), vodilja nestaje.</p>
+<p><img src="slike/privlacenje.png" alt="Kolo se prevlači: ružičasta vodilja pokazuje da je ulaz poravnat sa čvorom, plava da je kolo u istoj koloni kao kolo ispod" /></p>
+<ul>
+<li><strong>Čvor</strong> se privlači na horizontalu i vertikalu susednih tačaka, onih do kojih vode njegove žice. Tako žice ostaju
+vodoravne i uspravne.</li>
+<li><strong>Kolo</strong> se privlači tako da žice na njegovim pinovima budu prave (ružičasta vodilja). Ako takvog mesta nema u
+blizini, poravnava se sa drugim kolima: leva ivica, sredina ili desna ivica (i isto po visini) na istu liniju kao
+kod drugog kola (plava vodilja).</li>
+<li><strong>Izbor</strong> od više stavki se privlači tako da žice koje izlaze iz izbora budu prave, pa po ivicama i sredini kao kolo.</li>
+<li><strong>Novo kolo</strong> (alat za kolo) se poravnava sa kolima koja već postoje, isto kao kolo koje se prevlači.</li>
+<li><strong>Žica u nastajanju</strong>: novi čvor se privlači na horizontalu i vertikalu tačke od koje žica kreće (ružičasta
+vodilja), pa na istu liniju kao pinovi i čvorovi u šemi (plava vodilja sa oznakama); tačka u kojoj se žica deli
+klizi po žici do mesta gde je nova žica prava. Iznad pina ili čvora žica ide tačno do njega.</li>
+<li>Kad u blizini nema ničega, pomeranje ide u koracima mreže (5).</li>
+</ul>
+<p>Privlačenje se uključuje i isključuje dugmetom sa magnetom <img src="slike/dugme-privlacenje.png" alt="privlačenje" /> u traci ili
+tasterom <strong>S</strong>; uključeno je kad je dugme uokvireno. Dok se drži <strong>Alt</strong>, prevlačenje, umetanje kola i crtanje žice
+su slobodni (tačno gde je miš).</p>
+<h2>Milimetarska mreža</h2>
+<p>Dugme <img src="slike/dugme-mreza.png" alt="mreža" /> u traci ili taster <strong>M</strong> uključuje mrežu kao na milimetarskom papiru: tanka
+linija na svakom koraku mreže (5, kao „milimetar“), jača na svakih 5 koraka i najjača na svakih 10. Mreža pomaže da se
+kola poređaju i da se vidi gde će stati pri privlačenju i poravnavanju (<strong>razmak</strong>). Kad se pogled umanji, gušće linije
+blede. Mreža je samo prikaz: ne snima se i ne štampa se u fajl.</p>
+<p><img src="slike/mreza.png" alt="Deo šeme uvećan, ispod nje milimetarska mreža" /></p>
+<h2>Brisanje</h2>
+<p><strong>Delete</strong> (ili <strong>Backspace</strong>) briše izabrano. Kad se obriše kolo, žice koje su išle do njega ostaju i završavaju se
+čvorom na mestu gde je bio pin, pa se lako povežu sa novim kolom. Kad se obriše žica, čvor koji posle toga ostane bez
+ijedne žice nestaje.</p>
+<h2>Poništavanje i istorija</h2>
+<p>Svaka izmena šeme se može poništiti i ponoviti:</p>
+<ul>
+<li><strong>Ctrl+Z</strong> ili dugme <img src="slike/dugme-ponisti.png" alt="poništi" /> poništava poslednju izmenu, a <strong>Ctrl+Y</strong> (ili
+<strong>Ctrl+Shift+Z</strong>) i dugme <img src="slike/dugme-ponovi.png" alt="ponovi" /> je ponavljaju. Kad miš stoji iznad dugmeta, piše šta
+će se poništiti ili ponoviti, na primer „Poništi: pomeranje“.</li>
+<li>Poništavanje vraća i ono što je tada bilo izabrano: posle poništenog brisanja obrisani elementi su ponovo tu i
+izabrani, pa se mogu odmah pomeriti.</li>
+<li>Pamti se do 200 koraka. Jedno prevlačenje ili jedan niz okretanja točkićem je jedan korak.</li>
+</ul>
+<p><strong>Istorija</strong> se otvara dugmetom <img src="slike/dugme-istorija.png" alt="istorija" /> ili tasterom <strong>I</strong>. Desno se pojavi spisak
+umanjenih šema, od najstarije (gore) do najnovije. Trenutno stanje je uokvireno, a poništeni koraci su bledi. Kad miš
+stoji iznad sličice, piše koji je to korak i koja ga je izmena napravila. Klik na sličicu vraća šemu na taj korak
+(ili ponavlja izmene do njega). Točkić iznad spiska ga pomera.</p>
+<p><img src="slike/istorija.png" alt="Istorija: sličice šeme posle svakog koraka; trenutni je uokviren, poništeno brisanje je bledo" /></p>
+<p>Nova izmena posle poništavanja briše poništene korake (kao u svakom editoru).</p>
+<p>U browseru se istorija pamti zajedno sa šemom, pa <strong>Ctrl+Z radi i posle zatvaranja i ponovnog otvaranja strane</strong>
+(na istom računaru i u istom browseru). Ako je istorija prevelika, najstariji koraci se ne pamte.</p>
+<h2>Pogled</h2>
+<ul>
+<li><strong>Točkić</strong> zumira oko miša.</li>
+<li>Na telefonu i tabletu <strong>dva prsta</strong> zumiraju (raširiti ili skupiti) i pomeraju pogled.</li>
+<li><strong>Srednji taster</strong> (ili alat <strong>ruka</strong>) pomera pogled.</li>
+<li><strong>F</strong> ili dugme <strong>ceo crtež u prozor</strong> prikazuje celu šemu.</li>
+</ul>
+</section><section id="gh-grupe"><h1>Grupe</h1>
+<p>Deo šeme se može spojiti u jedan element (grupu) koji se pomera i rotira kao celina.</p>
+<h2>Grupisanje</h2>
+<ol>
+<li>Izaberite kola, čvorove i žice koji idu u grupu (najlakše okvirom).</li>
+<li>Kliknite <strong>grupiši</strong> ili pritisnite <strong>Ctrl+G</strong>.</li>
+</ol>
+<p>Sve veze koje prelaze granicu izbora prolaze kroz <strong>pinove grupe</strong>: žica koja je bila izabrana, a vodi do nečega van
+izbora, završava se na pinu grupe, a spolja se nastavlja kao pre. Tako šema ostaje povezana isto kao pre grupisanja.</p>
+<p>Grupa se vidi kao grupa samo kad je izabrana: tada je oko nje plavi okvir, a pinovi su crveni kružići.</p>
+<p><img src="slike/grupa.png" alt="Izabrana grupa od tri kola: plavi okvir i crveni pinovi na mestima gde žice ulaze u grupu" /></p>
+<h2>Razbijanje</h2>
+<p>Izaberite grupu i kliknite <strong>razbij grupu</strong> (<strong>Ctrl+Shift+G</strong>). Elementi se vraćaju na mesta gde ih je grupa držala
+(sa njenim pomerajem i rotacijom), a svaki pin grupe postaje čvor, pa veze ostaju iste.</p>
+<p>Grupa može sadržati i druge grupe.</p>
+</section><section id="gh-fajlovi"><h1>Fajlovi</h1>
+<h2>Primeri</h2>
+<p>Dugme <strong>Primeri</strong> (otvorena knjiga u traci, taster <strong>P</strong>) otvara meni sa gotovim šemama. Svaka je prikazana sličicom sa
+nazivom ispod; naziv i kratak opis (ulazi i izlazi) se vide i kad je miš iznad sličice (u naslovu prozora, odnosno u
+oblačiću u browseru). Klik učitava primer umesto trenutne šeme, a <strong>Ctrl+Z</strong> vraća prethodnu. Meni se zatvara sa <strong>Esc</strong> ili
+klikom pored njega, a točkić pomera spisak.</p>
+<p><img src="slike/primeri.png" alt="Meni primera: sličice po grupama, miš je iznad drugog primera" /></p>
+<p>Primeri su podeljeni u grupe (linija između grupa):</p>
+<ul>
+<li><strong>Leč kola i flip-flopovi:</strong> SR leč od NILI i od NI kola, SR leč sa dozvolom, D leč, D flip-flop gospodar–sluga i
+okidan ivicom (šest NI kola, kao 7474), JK flip-flop gospodar–sluga i okidan ivicom, T flip-flop;</li>
+<li><strong>asinhroni brojači:</strong> naviše, naniže i dekadni (0–9);</li>
+<li><strong>sinhroni brojači:</strong> naviše, nagore i nadole, dekadni, prstenasti i Džonsonov;</li>
+<li><strong>integrisana kola:</strong> 74LS163 (sinhroni 4-bitni brojač sa brisanjem, upisom i prenosom) i brojač po modulu 16 − N
+napravljen od njega;</li>
+<li><strong>iz originala (2004):</strong> šeme iz originalne aplikacije.</li>
+</ul>
+<p>Flip-flopovi u brojačima i 74LS163 su grupe (vidi <em>Grupe</em>): izabrana grupa pokazuje okvir i pinove, a <strong>Ctrl+Shift+G</strong>
+je razbija na kola. Ulazi su levo, izlazi desno, i imaju natpise (<code>CLK</code>, <code>D</code>, <code>Q</code>, Q̄ …); signal aktivan nulom ima
+crtu iznad imena (C̄L̄R̄). Natpis je deo čvora: pomera se i briše zajedno sa njim; prevlačenjem natpisa bira se strana čvora. Natpis se
+upisuje dvoklikom na čvor (vidi <em>Crtanje šeme</em>) ili u tekstu šeme (vidi <em>Šema kao tekst</em>). Kad je šema mnogo
+umanjena, natpisi se ne crtaju. Učitan primer se snima kao nova šema: na računaru <strong>Snimi</strong> pita gde, a u browseru preuzima fajl sa
+imenom primera.</p>
+<h2>Učitavanje i snimanje</h2>
+<ul>
+<li><strong>Učitaj</strong> (<strong>Ctrl+O</strong>) otvara izbor fajla. Učitana šema zamenjuje trenutnu, a to se može poništiti sa <strong>Ctrl+Z</strong>.</li>
+<li><strong>Snimi</strong> (<strong>Ctrl+S</strong>):
+<ul>
+<li>na računaru snima u isti fajl; prvi put (i sa <strong>Ctrl+Shift+S</strong>) pita gde. Ako šema ima nesnimljene izmene, naslov
+prozora počinje tačkom, a pri zatvaranju aplikacija pita da li da ih snimi;</li>
+<li>u browseru preuzima fajl <code>.xml</code> (kao kad se preuzima bilo koji fajl sa interneta).</li>
+</ul>
+</li>
+<li>Na računaru se fajl može otvoriti i prevlačenjem na prozor.</li>
+</ul>
+<h2>U browseru</h2>
+<p>Svaka izmena se pamti u browseru, pa je šema tu i posle zatvaranja i ponovnog otvaranja stranice (na istom računaru i
+u istom browseru). To nije zamena za snimanje: za čuvanje i prenos koristite <strong>Snimi</strong>.</p>
+<h2>Formati</h2>
+<table><thead><tr><th>Format</th><th>Ekstenzija</th><th>Opis</th></tr></thead><tbody>
+<tr><td>XML</td><td><code>.xml</code></td><td>format originalne aplikacije iz 2004 (<code>&lt;mreza&gt;</code>); otvara i stare šeme</td></tr>
+<tr><td>tekst</td><td><code>.grafika</code></td><td>šema kao čitljiv tekst: piše se i rukom, a stane i u markdown dokument</td></tr>
+<tr><td>JSON</td><td><code>.json</code></td><td>za razmenu sa drugim programima</td></tr>
+</tbody></table>
+<p>Sva tri formata čuvaju istu šemu, pa se ista šema može snimiti u bilo kom od njih. Na računaru se format bira
+ekstenzijom pri snimanju. Učitavanje prepoznaje format samo, a iz markdown (<code>.md</code>) fajla čita prvu šemu.</p>
+<h2>Šema kao tekst</h2>
+<p>Svaki red je jedan element, čvor ili žica. Položaj (<code>@x,y</code>) se sme izostaviti, pa aplikacija sama rasporedi elemente.
+Ovaj tekst:</p>
+<pre><code class="language-text">cvor a @60,45
+cvor b @60,55
+XOR zbir @160,50
+AND prenos @160,110
+cvor ka @90,45
+cvor kb @110,55
+cvor ka2 @90,105
+cvor kb2 @110,115
+a - ka
+ka - zbir&lt;1
+ka - ka2
+ka2 - prenos&lt;1
+b - kb
+kb - zbir&lt;2
+kb - kb2
+kb2 - prenos&lt;2
+</code></pre>
+<p>je ova šema (poluzbirač):</p>
+<pre><code class="language-grafika">cvor a @60,45
+cvor b @60,55
+XOR zbir @160,50
+AND prenos @160,110
+cvor ka @90,45
+cvor kb @110,55
+cvor ka2 @90,105
+cvor kb2 @110,115
+a - ka
+ka - zbir&lt;1
+ka - ka2
+ka2 - prenos&lt;1
+b - kb
+kb - zbir&lt;2
+kb - kb2
+kb2 - prenos&lt;2
+</code></pre>
+<ul>
+<li><code>XOR zbir @160,50</code>: kolo vrste XOR, sa imenom <code>zbir</code>, na položaju 160, 50. Ugao se piše kao <code>r90</code> (stepeni).</li>
+<li><code>cvor a @60,45</code>: čvor sa imenom <code>a</code>. Sa natpisom: <code>cvor a @60,45 "A"</code> (natpis levo od čvora), ili
+<code>cvor q @200,50 "~Q" desno</code> (desno; može i <code>gore</code>, <code>dole</code>). <code>~</code> stavlja crtu iznad ostatka reči (<code>~Q</code> je Q̄).</li>
+<li><code>ka - zbir&lt;1</code>: žica od čvora <code>ka</code> do prvog ulaza kola <code>zbir</code>; <code>zbir&gt;1</code> bi bio njegov izlaz.</li>
+<li><code>ka - ka2</code>: žica između dva čvora (ovde grana ulaza <code>a</code> ka drugom kolu).</li>
+<li><code>// tekst</code> je komentar.</li>
+</ul>
+<p>U markdown dokumentu (na primer README na GitHub-u) šema se piše u bloku koji počinje sa <code>```grafika</code>; stranice koje
+koriste ovaj editor taj blok prikazuju kao šemu.</p>
+<p>Ako fajl sadrži nešto što aplikacija ne zna (nepoznat element, žicu bez kraja), to se preskače, a ostatak šeme se
+učita.</p>
+</section><section id="gh-precice"><h1>Prečice</h1>
+<p>Na Mac-u umesto <strong>Ctrl</strong> važi <strong>⌘</strong>.</p>
+<table><thead><tr><th>Taster</th><th>Radnja</th></tr></thead><tbody>
+<tr><td>V</td><td>alat izbor (strelica)</td></tr>
+<tr><td>H</td><td>alat ruka</td></tr>
+<tr><td>W</td><td>alat žica</td></tr>
+<tr><td>1–8</td><td>postavljanje kola (redom kao u traci)</td></tr>
+<tr><td>Esc</td><td>zatvara meni primera, prekida žicu, vraća strelicu, pa poništava izbor</td></tr>
+<tr><td>Delete, Backspace</td><td>briše izabrano</td></tr>
+<tr><td>R, Shift+R</td><td>rotira izabrano za četvrt kruga (napred, nazad)</td></tr>
+<tr><td>Razmak</td><td>poravnava sve na mrežu</td></tr>
+<tr><td>F</td><td>ceo crtež u prozor</td></tr>
+<tr><td>S</td><td>privlačenje uključeno ili isključeno</td></tr>
+<tr><td>M</td><td>milimetarska mreža uključena ili isključena</td></tr>
+<tr><td>I</td><td>istorija izmena (spisak sličica)</td></tr>
+<tr><td>P</td><td>primeri (meni gotovih šema)</td></tr>
+<tr><td>Enter</td><td>natpis izabranog čvora (upis: strelice biraju stranu, Enter pamti, Esc odustaje)</td></tr>
+<tr><td>Ctrl+A</td><td>izaberi sve</td></tr>
+<tr><td>Ctrl+G</td><td>grupiši</td></tr>
+<tr><td>Ctrl+Shift+G</td><td>razbij grupu</td></tr>
+<tr><td>Ctrl+Z</td><td>poništi</td></tr>
+<tr><td>Ctrl+Y, Ctrl+Shift+Z</td><td>ponovi</td></tr>
+<tr><td>Ctrl+O</td><td>učitaj</td></tr>
+<tr><td>Ctrl+S</td><td>snimi (Ctrl+Shift+S: snimi kao, na računaru)</td></tr>
+<tr><td>F1, ?</td><td>pomoć</td></tr>
+</tbody></table>
+<h2>Miš</h2>
+<table><thead><tr><th>Radnja</th><th>Šta radi</th></tr></thead><tbody>
+<tr><td>klik</td><td>bira element (strelica), postavlja kolo, povezuje žicu</td></tr>
+<tr><td>Ctrl+klik</td><td>dodaje u izbor ili uklanja iz njega</td></tr>
+<tr><td>Shift+klik, Shift+desni klik</td><td>rotira kolo napred, nazad</td></tr>
+<tr><td>dvoklik na čvor</td><td>upis natpisa</td></tr>
+<tr><td>prevlačenje natpisa</td><td>natpis prelazi na drugu stranu čvora (levo, desno, iznad, ispod)</td></tr>
+<tr><td>prevlačenje</td><td>pomera izabrano (uz privlačenje) ili bira okvirom</td></tr>
+<tr><td>Alt + prevlačenje</td><td>pomera bez privlačenja</td></tr>
+<tr><td>Alt + klik</td><td>postavlja kolo ili tačku žice bez privlačenja</td></tr>
+<tr><td>srednji taster + prevlačenje</td><td>pomera pogled</td></tr>
+<tr><td>točkić</td><td>zumira oko miša</td></tr>
+<tr><td>dva prsta (dodirni ekran)</td><td>zumiraju i pomeraju pogled</td></tr>
+<tr><td>Shift+točkić</td><td>rotira izabrano</td></tr>
+<tr><td>desni klik</td><td>prekida žicu ili umetanje, vraća strelicu</td></tr>
+</tbody></table>
+</section></div>

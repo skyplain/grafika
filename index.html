@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grafika — editor logičkih kola</title>
+  
+<script type="module">
+import init, * as bindings from './grafika-web.js';
+const wasm = await init({ module_or_path: './grafika-web_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  
+  
+  
+  
+  <!-- primeri: katalog i novi primeri iz primeri/, primeri originala iz java/ (meni „Primeri“, slike pomoći) -->
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #f3e393; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+  </style>
+<link rel="modulepreload" href="./grafika-web.js" crossorigin="anonymous" integrity="sha384-KxgGMTVnp6Gl8QEjYUODUHNGsEiyULKU9jBvBG33A8FzO+JDS7lqGkJwRVOz4jpD"><link rel="modulepreload" href="./snippets/grafika-web-4cb47384c14ae21e/inline0.js" crossorigin="anonymous" integrity="sha384-0yRNRSvhebLKnsuGGIECPa41npu+BzVPi4ztnOEFo9s65nHdvJ7edDPo7LXj4QxC"><link rel="preload" href="./grafika-web_bg.wasm" crossorigin="anonymous" integrity="sha384-QvQBfiEq2+s96K3puHpFa3bMK9SxMmbYsrokd7nfI8/NsKgX82+EKt4BJjncwGSg" as="fetch" type="application/wasm"></head>
+<body>
+  <!-- ?src=primeri/mreza7.xml učitava fajl; inače poslednji rad iz localStorage (sa istorijom izmena), a prvi put primer -->
+  <canvas id="app" aria-label="Editor logičkih kola"></canvas>
+  <script type="module">
+    async function start() {
+      const { Grafika } = window.wasmBindings;
+      const canvas = document.getElementById("app");
+      const g = new Grafika(canvas, {});
+      window.grafika = g;
+      const src = new URLSearchParams(location.search).get("src");
+      try {
+        if (src) await g.loadUrl(src);
+        else if (localStorage.getItem("grafika")) {
+          g.loadJson(localStorage.getItem("grafika"));
+          g.restoreHistory(localStorage.getItem("grafika-istorija") || "");
+        } else await g.loadUrl("primeri/mreza7.xml");
+      } catch (e) { console.error(e); }
+      g.onChange(() => {
+        try {
+          localStorage.setItem("grafika", g.toJson());
+          localStorage.setItem("grafika-istorija", g.historyJson(1500000));
+        } catch (e) { console.warn("localStorage:", e); }
+      });
+      canvas.focus();
+    }
+    if (window.wasmBindings) start(); else addEventListener("TrunkApplicationStarted", start, { once: true });
+  </script>
+</body>
+</html>

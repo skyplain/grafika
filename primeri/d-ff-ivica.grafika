@@ -1,0 +1,93 @@
+grafika 1
+// D flip-flop okidan rastućom ivicom takta, od šest NI kola (kao polovina 7474, bez PRE i CLR).
+// Gornji i donji leč (G1–G2, G3–G4) na rastuću ivicu spuste S̄ ili R̄ izlaznog leča (G5–G6) i drže ga
+// dok je takt 1, pa promena D tada ne stiže do izlaza. G3 ima tri ulaza (CLK, S̄ i G4): ovde I kolo A
+// ispred NI kola.
+// Ulazi: D, CLK. Izlazi: Q i nQ = Q̄.
+cvor D @0,145 "D"
+cvor CLK @0,85 "CLK"
+cvor Q @390,55 "Q" desno
+cvor nQ @390,110 "~Q" desno
+NAND G1 @60,20
+NAND G2 @150,50
+AND A @150,110
+NAND G3 @230,115
+NAND G4 @60,150
+NAND G5 @320,55
+NAND G6 @320,110
+cvor t1 @100,20
+cvor t2 @100,45
+cvor t3 @185,50
+cvor t4 @185,5
+cvor t5 @30,5
+cvor t6 @30,15
+cvor t7 @185,80
+cvor t8 @115,80
+cvor t9 @115,105
+cvor t10 @105,85
+cvor t11 @105,55
+cvor t12 @105,115
+cvor t13 @95,150
+cvor t14 @190,150
+cvor t15 @190,120
+cvor t16 @95,135
+cvor t17 @20,135
+cvor t18 @20,25
+cvor t19 @270,115
+cvor t20 @270,175
+cvor t21 @30,175
+cvor t22 @30,155
+cvor t23 @355,55
+cvor t24 @355,75
+cvor t25 @290,75
+cvor t26 @290,105
+cvor t27 @355,110
+cvor t28 @355,90
+cvor t29 @295,90
+cvor t30 @295,60
+G1>1 - t1
+t1 - t2
+t2 - G2<1
+G2>1 - t3
+t3 - G5<1
+t3 - t4
+t4 - t5
+t5 - t6
+t6 - G1<1
+t3 - t7
+t7 - t8
+t8 - t9
+t9 - A<1
+CLK - t10
+t10 - t11
+t11 - G2<2
+t10 - t12
+t12 - A<2
+A>1 - G3<1
+G4>1 - t13
+t13 - t14
+t14 - t15
+t15 - G3<2
+t13 - t16
+t16 - t17
+t17 - t18
+t18 - G1<2
+G3>1 - t19
+t19 - G6<2
+t19 - t20
+t20 - t21
+t21 - t22
+t22 - G4<2
+D - G4<1
+G5>1 - t23
+t23 - Q
+t23 - t24
+t24 - t25
+t25 - t26
+t26 - G6<1
+G6>1 - t27
+t27 - nQ
+t27 - t28
+t28 - t29
+t29 - t30
+t30 - G5<2

@@ -1,0 +1,1 @@
+export function grafika_base() { return new URL('../../', import.meta.url).href; }

@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<mreza ver="1.0">
+<grupa id="0" x="278.0" y="288.5" u="-18.849555921538762" w="360.0" h="75.0">
+<AND id="0" x="-140.0" y="-27.5" u="0.0"/>
+<INV id="1" x="-90.0" y="-27.5" u="0.0"/>
+<AND id="2" x="-135.0" y="27.5" u="0.0"/>
+<c id="3" x="-60.0" y="-27.5"/>
+<c id="4" x="-60.0" y="27.5"/>
+<grupa id="5" x="40.0" y="2.5" u="0.0" w="210.0" h="20.0">
+<OR id="0" x="-65.0" y="0.0" u="0.0"/>
+<BUF id="1" x="30.0" y="0.0" u="0.0"/>
+<l t1id="-1" br1="1" tip1="ulaz" t2id="0" br2="1" tip2="ulaz"/>
+<l t1id="0" br1="2" tip1="ulaz" t2id="-1" br2="2" tip2="ulaz"/>
+<l t1id="1" br1="1" tip1="izlaz" t2id="-1" br2="3" tip2="ulaz"/>
+<l t1id="1" br1="1" tip1="ulaz" t2id="0" br2="1" tip2="izlaz"/>
+</grupa>
+<l t1id="0" br1="1" tip1="izlaz" t2id="1" br2="1" tip2="ulaz"/>
+<l t1id="1" br1="1" tip1="izlaz" t2id="3"/>
+<l t1id="4" t2id="2" br2="1" tip2="izlaz"/>
+<l t1id="3" t2id="5" br2="1" tip2="ulaz"/>
+<l t1id="5" br1="2" tip1="ulaz" t2id="4"/>
+<l t1id="0" br1="1" tip1="ulaz" t2id="-1" br2="1" tip2="ulaz"/>
+<l t1id="-1" br1="2" tip1="ulaz" t2id="0" br2="2" tip2="ulaz"/>
+<l t1id="2" br1="1" tip1="ulaz" t2id="-1" br2="3" tip2="ulaz"/>
+<l t1id="-1" br1="4" tip1="ulaz" t2id="2" br2="2" tip2="ulaz"/>
+<l t1id="5" br1="3" tip1="ulaz" t2id="-1" br2="5" tip2="ulaz"/>
+</grupa>
+</mreza>
